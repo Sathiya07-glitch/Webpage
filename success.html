@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment Successful</title>
+  <link rel="stylesheet" href="suc_mask.css">
+  <style>
+    body {
+      background-color: #f5f5f5;
+      text-align: center;
+      font-family: Arial;
+    }
+    .box {
+      margin-top: 120px;
+      background: white;
+      padding: 30px;
+      display: inline-block;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>✅ Payment Successful</h2>
+    <p>You can now access the full video.</p>
+
+    <button id="watchBtn" disabled onclick="goToVideo()" class="kick">Watch Video</button>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+  <script>
+    // 🔹 SAME CONFIG AS index.html
+    var firebaseConfig = {
+      apiKey: "AIzaSyADT86j3JrFSVEb3_4vOb7-Glws7rhnQ8k",
+      authDomain: "webpage-6b11b.firebaseapp.com",
+      databaseURL: "https://webpage-6b11b-default-rtdb.firebaseio.com",
+      projectId: "webpage-6b11b"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    firebase.auth().onAuthStateChanged(function(user) {
+    if (user) {
+      firebase.database().ref("users/" + user.uid).set({
+        email: user.email,
+        paid: true,
+        paidAt: new Date().toString()
+      }).then(() => {
+        console.log("Payment saved in DB");
+        document.getElementById("watchBtn").disabled = false;
+      }).catch(err => {
+        alert("DB error: " + err.message);
+      });
+    }
+  });
+
+    function goToVideo() {
+      window.location.href = "video.html";
+    }
+  </script>
+
+</body>
+</html>

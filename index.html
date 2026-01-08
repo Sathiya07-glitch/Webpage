@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title> Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mask.css">
+  
+</head>
+
+<body style="background-image: url(bg2.png);">
+  
+
+        <h2 class="head-1">Course Registration</h2>
+
+        <center>
+        <table class="paint container"">
+          <tr>
+            <td>Email :</td>
+            <td>
+              <input type="email" id="email" placeholder="Enter your email" required>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Password :</td>
+            <td>
+              <!-- ✅ FIXED: added id="password" -->
+              <input type="password" id="password" placeholder="Enter password" required>
+            </td>
+          </tr>
+
+          <tr>
+            <td></td>
+            <td>
+              <button onclick="register()" class="pay-btn">Register</button>
+              <button onclick="login()" class="pay-btn">Login</button>
+              
+            </td>
+          </tr>
+        </table>
+<br>
+<hr>
+<div class="blur">
+      <h4>Notice</h4>
+      <table>
+        <tr><td>1.Secure login or registration is required to access this platform.</td></tr>
+        <tr><td>2.Only authenticated users can proceed to the payment step.</td></tr>
+        <tr><td>3.Payment is mandatory to unlock and watch the full video content.</td></tr>
+        <tr><td>4.Your login details and payment information are handled securely.</td></tr>
+        <tr><td>5.Access to the video is granted only after successful payment confirmation.</td></tr>
+        
+      </table>
+    </div>
+</center>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+  // ✅ Firebase config
+  var firebaseConfig = {
+    apiKey: "AIzaSyADT86j3JrFSVEb3_4vOb7-Glws7rhnQ8k",
+    authDomain: "webpage-6b11b.firebaseapp.com",
+    databaseURL: "https://webpage-6b11b-default-rtdb.firebaseio.com",
+    projectId: "webpage-6b11b"
+  };
+
+  // ✅ Initialize ONCE
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+
+  const auth = firebase.auth();
+  const db = firebase.database();
+
+  // 🔹 REGISTER
+  function register() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!email || !password) {
+      alert("Please enter email and password");
+      return;
+    }
+
+    auth.createUserWithEmailAndPassword(email, password)
+      .then(() => {
+        alert("Registration successful");
+        window.location.href = "pay.html";
+      })
+      .catch(err => {
+        handleLoginError(err.code);
+      });
+  }
+
+  // 🔹 LOGIN
+  function login() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!email || !password) {
+      alert("Please enter email and password");
+      return;
+    }
+
+    auth.signInWithEmailAndPassword(email, password)
+      .then((cred) => {
+        const uid = cred.user.uid;
+
+        db.ref("users/" + uid).once("value")
+          .then(snapshot => {
+            if (snapshot.exists() && snapshot.val().paid === true) {
+              window.location.href = "video.html";
+            } else {
+              window.location.href = "pay.html";
+            }
+          });
+      })
+      .catch(err => {
+        handleLoginError(err.code);
+      });
+  }
+
+  // 🔹 FRIENDLY ERROR HANDLER
+  function handleLoginError(code) {
+    switch (code) {
+      case "auth/user-not-found":
+        alert("❌ Account not found. Please register first.");
+        break;
+
+      case "auth/wrong-password":
+        alert("❌ Wrong password. Try again.");
+        break;
+
+      case "auth/invalid-email":
+        alert("❌ Invalid email format.");
+        break;
+
+      case "auth/email-already-in-use":
+        alert("⚠ Email already registered. Please login.");
+        break;
+
+      case "auth/too-many-requests":
+        alert("⚠ Too many attempts. Try later.");
+        break;
+
+      default:
+        alert("❌ Login failed. Check details.");
+    }
+  }
+</script>
+
+</body>
+</html>

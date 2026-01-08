@@ -1,0 +1,60 @@
+/* Page heading */
+h2 {
+    padding: 15px 30px;
+    text-align: center;
+    border: 2px solid black;
+    border-radius: 6px;
+    box-shadow: 3px 3px 6px black;
+    background-color: #fff3cd;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+
+/* Payment card */
+.pay-box {
+    border: 2px solid black;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 6px 12px black;
+    background-color: #ffe0e0;
+    width: 300px;
+}
+
+/* Pay button */
+.pay-btn {
+    background: linear-gradient(45deg, #ff9800, #ff5722);
+    color: white;
+    font-size: 18px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 6px #b33c00;
+    transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.pay-btn:hover {
+    background: linear-gradient(45deg, #ff5722, #e64a19);
+    transform: translateY(-2px);
+}
+
+/* Click effect */
+.pay-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px #b33c00;
+}
+
+/* Small text */
+.note {
+    font-size: 14px;
+    margin-top: 15px;
+    color: #333;
+}
+body{
+    margin: 0;
+    min-height: 100vh;
+    background-image: url(bg2.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

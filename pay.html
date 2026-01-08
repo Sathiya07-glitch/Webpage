@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mask1.css">
+</head>
+
+<body>
+
+<h2>Course Payment</h2>
+
+<center>
+  <div class="pay-box">
+
+    <h3>Pay ₹99</h3>
+    <p>Complete payment to watch the full course.</p>
+
+    <!-- ✅ FIXED: correct function name -->
+    <button class="pay-btn" onclick="startPayment()">Pay Now</button>
+
+    <p class="note">
+      * Once payment is done, access will be unlocked instantly.
+    </p>
+
+  </div>
+</center>
+
+<!-- ✅ Razorpay library ONLY -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<!-- ✅ Your payment logic -->
+<script>
+  function startPayment() {
+     document.querySelector(".pay-btn").disabled = true;
+
+    var options = {
+      key: "rzp_test_Rw8KVXhGv1ORRM",   // ✅ Test Key OK
+      amount: 9900,                  // ₹99
+      currency: "INR",
+      name: "Webinar Course",
+      description: "Full Course Access",
+
+      handler: function (response) {
+        alert("Payment successful!");
+        window.location.href = "success.html";
+      },
+
+      prefill: {
+        email: "test@example.com"
+      },
+
+      theme: {
+        color: "#f37254"
+      }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+    
+  }
+</script>
+
+</body>
+</html>

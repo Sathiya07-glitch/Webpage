@@ -1,0 +1,23 @@
+function login() {
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+
+    auth.signInWithEmailAndPassword(email, password)
+      .then((cred) => {
+        const uid = cred.user.uid;
+
+        db.ref("users/" + uid).once("value")
+          .then(snapshot => {
+            if (snapshot.exists() && snapshot.val().paid === true) {
+              // ✅ paid user
+              window.location.href = "video.html";
+            } else {
+              // ❌ not paid
+              window.location.href = "pay.html";
+            }
+          });
+      })
+      .catch(err => {
+        alert("Login failed: " + err.message);
+      });
+  }
